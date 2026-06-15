@@ -1,0 +1,28 @@
+[project]
+name = "creativity"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "accelerate>=1.11.0",
+    "bitsandbytes>=0.49.2",
+    "datasets>=4.3.0",
+    "dotenv>=0.9.9",
+    "ipykernel>=7.0.1",
+    "ipywidgets==8.*",
+    "nltk>=3.9.2",
+    "numpy==2.3",
+    "peft>=0.18.1",
+    "pip>=25.3",
+    "praw>=8.0.1",
+    "pyvis>=0.3.2",
+    "seaborn>=0.13.2",
+    "sentence-transformers>=5.1.2",
+    "stylo-metrix>=0.1.9.1",
+    "torch>=2.9.0",
+    "torchvision>=0.24.0",
+    "transformers>=4.57.1",
+    "trl>=0.29.1",
+    "umap-learn>=0.5.9.post2",
+]
