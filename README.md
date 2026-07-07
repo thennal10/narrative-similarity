@@ -32,11 +32,9 @@ python get_data.py -i data/writingprompts_ids.jsonl -o stories/human_written_sto
 │   ├── extract_components_prompt.txt
 │   ├── quality_eval_prompt.txt     # Prompts used for quality evaluation (largely deprecated)
 │   ├── quality_pairwise_eval_prompt.txt
-│   └── similarity_eval_prompt.txt  # Prompt used for similarity annotation
+│   ├── similarity_eval_prompt.txt  # Prompt used for similarity annotation
 │   └── writingprompts_ids.jsonl    # Post and comment IDs for the r/WritingPrompts stories we used.
-├── evals/
-│   ├── annotation/
-│   └── full_evals/
+├── automated_annotations/          # Automated similarity judgements
 ├── figures/
 ├── human_annotations/              # Human-annotated similarity judgments for 100 pairs.
 │   ├── annotations_india.json      # Annotations from the Indian cohort.
@@ -52,11 +50,13 @@ python get_data.py -i data/writingprompts_ids.jsonl -o stories/human_written_sto
 ├── generate_stories.py             # General story generation script (vLLM & API support).
 ├── generate_stories.sh
 ├── generate_stories_hyperparam_sweep.sh
+├── main.ipynb                      # Notebook for generating heatmaps and other statistics.
 ├── train_preference_model.py       # Fine-tuning script for training evaluation reward models.
 └── utils.py                        
 ```
 
 We note that the annotations in `human_annotations/*` does not include the original story if it is sourced from r/WritingPrompts, and instead includes the corresponding comment ID. 
+
 ## Story Generation
 
 Generate stories based on writing prompts. Supports local inference via `vLLM` or API-based inference via `OpenRouter`.
@@ -132,4 +132,8 @@ python train_preference_model.py \
     --use-lora
 
 ```
+
+## Heatmap Generation
+
+`main.ipynb` contains all code for generating heatmaps from annotations, as well as additional statistics.
 
